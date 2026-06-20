@@ -307,6 +307,22 @@ class Orchestrator:
         
         raise last_error if last_error else BridgeXError(f"Step {step_id} failed after {step.retry_count} attempts")
     
+    def _resolve_params(
+        self,
+        params: Dict[str, Any],
+        context: ExecutionContext,
+    ) -> Dict[str, Any]:
+        """Resolve parameters with template variables and step outputs.
+        
+        Args:
+            params: Parameters to resolve
+            context: Execution context
+            
+        Returns:
+            Resolved parameters
+        """
+        return self._resolve_template_vars(params, context)
+    
     def _resolve_template_vars(
         self,
         params: Dict[str, Any],

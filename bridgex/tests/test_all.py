@@ -410,15 +410,20 @@ async def test_trust_verifier():
                 risk_level="low",
                 reason="All checks passed",
                 verification_id="test_123",
-                checks_passed=["integrity_check", "permission_check"],
-                checks_failed=[]
+                status="approved",
+                policy="default_policy",
+                checks=[
+                    {"type": "integrity_check", "passed": True},
+                    {"type": "permission_check", "passed": True}
+                ]
             )
             
             assert vr.approved == True
             assert vr.risk_level == "low"
             assert vr.verification_id == "test_123"
-            assert len(vr.checks_passed) == 2
-            assert len(vr.checks_failed) == 0
+            assert len(vr.checks) == 2
+            assert vr.status == "approved"
+            assert vr.policy == "default_policy"
             
             record_result("VerificationResult model", True)
         except Exception as e:

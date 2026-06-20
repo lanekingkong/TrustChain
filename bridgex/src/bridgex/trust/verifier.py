@@ -363,6 +363,8 @@ class TrustVerifier:
                 "requires_approval": needs_approval,
             },
         )
+    
+    async def verify_skill(
         self,
         skill: Any,
         params: Dict[str, Any],

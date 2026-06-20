@@ -367,6 +367,8 @@ class ExecutionRuntime:
                 ExecutionStatus.FAILED,
                 error=str(e),
             )
+    
+    async def execute_skill(
         self,
         skill: Any,
         params: Dict[str, Any],
